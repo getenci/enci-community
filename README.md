@@ -1,5 +1,7 @@
 # ENCI Community
 
+![ENCI: two panes, photo thumbnails and instant previews](.github/screenshot.png)
+
 This repository is the community hub for [ENCI](https://getenci.com) — bug reports and
 discussion only. It does not contain ENCI's source code.
 
