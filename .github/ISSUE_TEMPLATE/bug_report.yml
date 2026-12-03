@@ -1,5 +1,5 @@
 name: Bug report
-description: Report something that isn't working the way it should in ENCI
+description: Report something in ENCI that isn't working the way it should
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:
@@ -7,14 +7,14 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report a bug! The more detail you give, the faster we can track it down.
-        For feature ideas or general questions, please use [Discussions](../discussions) instead.
+        For feature ideas or general questions, please start a [discussion](https://github.com/getenci/enci-community/discussions) instead.
 
   - type: input
     id: version
     attributes:
       label: ENCI version
-      description: Help → About ENCI, or the version shown in the Microsoft Store
-      placeholder: "e.g. 1.2.0"
+      description: Open the menu and choose About ENCI.
+      placeholder: "e.g. 1.0.2170"
     validations:
       required: true
 
@@ -25,7 +25,35 @@ body:
       options:
         - Windows 11
         - Windows 10
-        - Other (mention below)
+        - Linux
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: os-details
+    attributes:
+      label: Operating system details (optional)
+      description: For Linux, the distribution, its version and the desktop, e.g. "Ubuntu 24.04, GNOME". For Other, what you use.
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: Installed from
+      options:
+        - Microsoft Store
+        - getenci.com (.deb)
+        - getenci.com (.tar.gz)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Edition
+      options:
+        - Free
+        - Pro
     validations:
       required: true
 
@@ -33,10 +61,10 @@ body:
     id: repro
     attributes:
       label: Steps to reproduce
-      description: What did you do, step by step?
+      description: What did you do, step by step? Mention the kind of location if it matters (local drive, USB drive, network share, FTP/SFTP, inside an archive).
       placeholder: |
-        1. Open workspace...
-        2. Copy files from...
+        1. Open a folder on ...
+        2. Copy files from ... to ...
         3. ...
     validations:
       required: true
@@ -56,16 +84,24 @@ body:
       required: true
 
   - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (optional)
+      description: Drag and drop screenshots here.
+
+  - type: textarea
     id: logs
     attributes:
-      label: Logs or screenshots (optional)
-      description: Drag and drop screenshots here, or paste relevant log output.
-      render: shell
+      label: Log output (optional)
+      description: |
+        ENCI's logs are in the logs folder inside its settings folder (Settings → Advanced → Settings folder → open). Paste the relevant lines from the newest app-*.log.
+        Logs can contain file and folder names: remove anything you don't want to share.
+      render: text
 
   - type: checkboxes
     id: checks
     attributes:
       label: Checklist
       options:
-        - label: I searched existing issues and this hasn't been reported yet
+        - label: I searched the existing issues and this hasn't been reported yet
           required: true

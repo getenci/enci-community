@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Feature request or general question
-    url: https://github.com/jaysanati/enci-community/discussions
-    about: For ideas, questions, or general discussion, please start a Discussion instead of an issue.
+  - name: Feature request or question
+    url: https://github.com/getenci/enci-community/discussions
+    about: For ideas, questions or general discussion, please start a discussion instead of an issue.
+  - name: Purchases, licenses and account questions
+    url: https://getenci.com/contact
+    about: For anything about buying ENCI Pro or your license, contact us through getenci.com.
